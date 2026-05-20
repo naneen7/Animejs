@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anime.js Gradient Wave Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-DpP3nXXs.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-l9V_qqW4.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="panel" aria-label="Wave controls">
+        <div class="panel-head">
+          <p class="eyebrow">Settings</p>
+          <button id="toggleAuto" class="btn" type="button">Pause Auto</button>
+        </div>
+        <p class="hint">Drag values to shape the gradient wave.</p>
+        <div id="controls" class="controls"></div>
+      </aside>
+
+      <main class="stage" aria-label="Wave stage">
+        <div class="stage-content">
+          <h1>Gradient Wave Playground</h1>
+          <p>
+            Real-time shader-style wave controlled with Anime.js and an interactive slider matrix.
+          </p>
+        </div>
+
+        <svg id="waveSvg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated gradient wave">
+          <defs>
+            <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop id="stopA" offset="0%" stop-color="#ffe466" />
+              <stop id="stopB" offset="45%" stop-color="#ff8d3a" />
+              <stop id="stopC" offset="100%" stop-color="#6d66ff" />
+            </linearGradient>
+
+            <filter id="waveFilter" x="-30%" y="-30%" width="160%" height="160%">
+              <feTurbulence id="noise" type="fractalNoise" baseFrequency="0.005 0.012" numOctaves="2" seed="2" result="noiseTex" />
+              <feDisplacementMap id="displace" in="SourceGraphic" in2="noiseTex" scale="80" xChannelSelector="R" yChannelSelector="G" />
+              <feGaussianBlur id="blur" stdDeviation="0.8" result="blurred" />
+              <feColorMatrix id="saturation" type="saturate" values="1" in="blurred" result="saturated" />
+              <feComponentTransfer id="contrast" in="saturated" result="contrasted">
+                <feFuncR id="contrastR" type="linear" slope="1" intercept="0" />
+                <feFuncG id="contrastG" type="linear" slope="1" intercept="0" />
+                <feFuncB id="contrastB" type="linear" slope="1" intercept="0" />
+              </feComponentTransfer>
+            </filter>
+          </defs>
+
+          <g id="waveGroup" filter="url(#waveFilter)">
+            <path id="wavePath" d="" fill="url(#waveGradient)"></path>
+          </g>
+        </svg>
+      </main>
+    </div>
+
+  </body>
+</html>

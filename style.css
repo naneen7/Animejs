@@ -1,0 +1,158 @@
+:root {
+  --bg: #090b12;
+  --panel: #111521;
+  --panel-border: #27304a;
+  --text: #d7dcf2;
+  --muted: #8f96b3;
+  --accent: #f4f7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 12% 5%, #1f2950, var(--bg) 40%),
+    linear-gradient(130deg, #0a0f1e 0%, #090b12 80%);
+  color: var(--text);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(290px, 360px) 1fr;
+  min-height: 100vh;
+}
+
+.panel {
+  border-right: 1px solid var(--panel-border);
+  background:
+    linear-gradient(170deg, rgba(255, 255, 255, 0.06) 0%, transparent 28%),
+    var(--panel);
+  padding: 18px 14px;
+  overflow-y: auto;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.hint {
+  margin: 8px 0 14px;
+  font-size: 0.85rem;
+  color: #a4accb;
+}
+
+.btn {
+  border: 1px solid #425086;
+  background: linear-gradient(140deg, #3c5dff, #6f3eff);
+  color: var(--accent);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.75rem;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.controls {
+  display: grid;
+  gap: 8px;
+}
+
+.control {
+  border: 1px solid #2c3654;
+  border-radius: 8px;
+  background: rgba(6, 9, 16, 0.8);
+  padding: 8px 10px;
+}
+
+.control-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  gap: 10px;
+}
+
+.control label {
+  font-size: 0.8rem;
+  color: #b8c0dd;
+}
+
+.value {
+  font-family: "IBM Plex Mono", monospace;
+  color: #8ad7ff;
+  font-size: 0.75rem;
+}
+
+.control input[type="range"] {
+  width: 100%;
+  accent-color: #5b8dff;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.stage-content {
+  position: absolute;
+  z-index: 2;
+  left: clamp(16px, 4vw, 68px);
+  top: clamp(22px, 8vh, 100px);
+  max-width: min(58ch, 76vw);
+  pointer-events: none;
+}
+
+.stage h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 5vw, 4rem);
+  color: #f4f6ff;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.stage p {
+  margin: 12px 0 0;
+  color: #bcc5e6;
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  line-height: 1.35;
+}
+
+#waveSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 920px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    max-height: 50vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--panel-border);
+  }
+
+  .stage {
+    min-height: 50vh;
+  }
+}
